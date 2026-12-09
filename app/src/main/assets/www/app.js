@@ -344,7 +344,8 @@
 
     box.appendChild(step(++n, 'Install Obtainium', [
       'Obtainium installs and updates apps straight from their developers. You only install it once.',
-      'The button downloads the newest stable version from Obtainium’s GitHub. Open the download and tap Install.'
+      'The button downloads the newest stable version from Obtainium’s GitHub. Open the download and tap Install.',
+      'Your browser may warn that the file might be harmful. That’s normal for downloads from GitHub’s file server: tap Download anyway, then check it in the next step.'
     ], h('div', null, status, h('button', { class: 'btn primary', onclick: function () { openFixed('obtainium'); } }, icon('download'), 'Download Obtainium'))));
 
     var fp = data.meta && data.meta.obtainiumCertSha256;

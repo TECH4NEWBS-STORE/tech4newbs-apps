@@ -25,7 +25,9 @@
           "summary": "Installs and updates apps straight from their developers. Every download arrow on this list uses it.",
           "howto": [
             "The download button always gets the newest stable 64-bit release from Obtainium's GitHub, which is the right one for GrapheneOS phones.",
-            "Once it's installed, tap Open in Obtainium so Obtainium keeps itself updated too."
+            "Your browser may warn that the file might be harmful. It does that for downloads from GitHub's file server. This is Obtainium's official release, so tap Download anyway, then check it with AppVerifier (see the How to tab).",
+        "Prefer no warning? Tap Install from F-Droid instead. That's F-Droid's build of Obtainium, which then updates through F-Droid.",
+        "Once it's installed, tap Open in Obtainium so Obtainium keeps itself updated too."
           ],
           "source": { "type": "github", "url": "https://github.com/ImranR98/Obtainium" },
           "download": "https://github.com/ImranR98/Obtainium/releases/latest/download/app-arm64-v8a-release.apk",
