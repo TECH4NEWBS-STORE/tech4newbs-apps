@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>TECH4NEWBS Apps</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="views">
+
+    <section id="view-apps" class="screen" aria-label="Apps">
+      <header class="top">
+        <div class="wrap">
+          <h1 class="brand"><span>TECH</span><span class="four">4</span><span>NEWBS</span></h1>
+          <p class="tagline">Apps I actually use on GrapheneOS</p>
+          <label class="search">
+            <span class="ico" data-icon="search"></span>
+            <input id="q" type="search" placeholder="Search apps" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search apps">
+          </label>
+          <div id="chips" class="chips" role="tablist" aria-label="Categories"></div>
+        </div>
+      </header>
+      <div id="list" class="wrap list"></div>
+    </section>
+
+    <section id="view-guide" class="screen" aria-label="How to use" hidden>
+      <div class="wrap page">
+        <h2 class="page-title">How to use this</h2>
+        <p class="lede">This is a list, not a store. Every app is installed and updated by Obtainium straight from its developer or from F-Droid.</p>
+        <div id="guide"></div>
+      </div>
+    </section>
+
+    <section id="view-about" class="screen" aria-label="About" hidden>
+      <div class="wrap page">
+        <h2 class="page-title">About</h2>
+        <div id="about"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="nav" aria-label="Sections">
+    <button class="nav-btn" data-view="apps" aria-current="page"><span class="ico" data-icon="grid"></span><span>Apps</span></button>
+    <button class="nav-btn" data-view="guide"><span class="ico" data-icon="help"></span><span>How to</span></button>
+    <button class="nav-btn" data-view="about"><span class="ico" data-icon="info"></span><span>About</span></button>
+  </nav>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
