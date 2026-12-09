@@ -48,7 +48,8 @@
     help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6M12 17h.01',
     info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01',
     check: 'M5 12.5l4.5 4.5L19 7.5',
-    close: 'M6 6l12 12M18 6L6 18'
+    close: 'M6 6l12 12M18 6L6 18',
+    tag: 'M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0zM8 8h.01'
   };
 
   function icon(name) {
@@ -141,7 +142,7 @@
   function avatar(app, rank) {
     var a = h('div', { class: 'avatar', 'aria-hidden': 'true' },
       h('span', { class: 'letter', text: app.name.charAt(0).toUpperCase() }));
-    var img = h('img', { src: 'icons/' + app.id + '.png', alt: '', decoding: 'async' });
+    var img = h('img', { src: 'icons/' + (app.icon || app.id) + '.png', alt: '', decoding: 'async' });
     img.addEventListener('load', function () { a.classList.add('has-icon'); });
     img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
     a.appendChild(img);
@@ -344,6 +345,25 @@
     ]);
   }
 
+  // ---------- discounts view ----------
+
+  function renderDeals() {
+    var box = $('#deals');
+    box.textContent = '';
+    box.appendChild(h('div', { class: 'callout win' },
+      h('p', null, h('strong', { text: 'Using these links is a win-win. ' }),
+        'You get a discount, and the channel earns a small commission that helps me keep making helpful guides. It costs you nothing extra.')));
+    (data.deals || []).forEach(function (d) {
+      box.appendChild(h('div', { class: 'deal' },
+        h('div', { class: 'deal-head' },
+          avatar(d, 0),
+          h('div', null, h('h3', { text: d.name }), h('span', { class: 'deal-type', text: d.type }))),
+        h('p', { text: d.pitch }),
+        h('button', { class: 'btn gold', onclick: function () { openFixed(d.link); } }, icon('external'), d.button)));
+    });
+    box.appendChild(h('p', { class: 'fine', text: 'These are affiliate links: TECH4NEWBS may earn a commission when you sign up, at no extra cost to you.' }));
+  }
+
   // ---------- guide view ----------
 
   function step(n, title, paras, extras) {
@@ -459,7 +479,7 @@
 
   function show(view) {
     state.view = view;
-    ['apps', 'guide', 'about'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
+    ['apps', 'deals', 'guide', 'about'].forEach(function (v) { $('#view-' + v).hidden = v !== view; });
     Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (b) {
       if (b.getAttribute('data-view') === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -499,6 +519,7 @@
     renderChips();
     renderList();
     renderAbout();
+    renderDeals();
     $('#q').addEventListener('input', function (e) { state.query = e.target.value; renderList(); });
     $('#scrim').addEventListener('click', closeSheet);
     Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (b) {

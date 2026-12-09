@@ -68,6 +68,22 @@ def main(argv):
         if box.get("link") and box["link"] not in links:
             err(f"{where}: {kind} link '{box.get('link')}' is not in meta.links")
 
+    # The Discounts tab: one card per deal, each opening a key from meta.links.
+    deal_ids = set()
+    for deal in data.get("deals", []):
+        did = deal.get("id", "")
+        where = f"deals/{did}"
+        if not SLUG.match(did) or did in deal_ids:
+            err(f"{where}: id is empty, not a slug or duplicated")
+        deal_ids.add(did)
+        for field in ("name", "type", "link", "icon", "pitch", "button"):
+            if not str(deal.get(field, "")).strip():
+                err(f"{where}: missing {field}")
+        if deal.get("link") and deal["link"] not in links:
+            err(f"{where}: link '{deal['link']}' is not in meta.links")
+        if deal.get("icon") and not (ICONS / f"{deal['icon']}.png").is_file():
+            err(f"{where}: no icon at www/icons/{deal['icon']}.png")
+
     seen_ids, total, rankless = set(), 0, 0
     categories = data.get("categories", [])
     if not categories:

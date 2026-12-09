@@ -28,7 +28,7 @@ Every release is signed with one key. Its SHA-256 fingerprint is printed in the 
 | The app has no internet permission, so it can't send anything anywhere. | `aapt2 dump permissions tech4newbs-apps.apk` prints only the package name. Android's app settings show no permissions. CI fails a release if any permission appears. |
 | There is no hidden code. | The Android side is one file, [`MainActivity.java`](app/src/main/java/com/tech4newbs/apps/MainActivity.java). The UI is three files in [`app/src/main/assets/www`](app/src/main/assets/www). The list is one file, [`apps.json`](app/src/main/assets/apps.json). There are no libraries: [`app/build.gradle.kts`](app/build.gradle.kts) has no dependencies. |
 | The page can't make the app open arbitrary links. | The page only passes an app id from `apps.json` or a fixed key. The Java side looks up the link itself, from its own code or from `apps.json` (`meta.links`). Read the `Bridge` class. |
-| Affiliate links are labelled. | The Proton VPN and Proton Mail deals and the Contabo box use affiliate links, and the app says so under each button. They're listed in `meta.links` in `apps.json`. |
+| Affiliate links are labelled. | The Discounts tab, the Proton VPN and Proton Mail deals and the Contabo box use affiliate links, and the app says so wherever they appear. They're listed in `meta.links` in `apps.json`. |
 | Nothing is obfuscated. | Minification is off, so the APK's code matches the source. |
 | The page loads only its own files. | A strict Content-Security-Policy is set both in [`index.html`](app/src/main/assets/www/index.html) and on every response in `MainActivity`. |
 

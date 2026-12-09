@@ -10,9 +10,68 @@
       "protonvpn": "https://tech4newbs.com/protonvpn",
       "contabo": "https://tech4newbs.com/contabo",
       "selfhost-guides": "https://tech4newbs.com/self-hosted-vps",
-      "protonmail": "https://tech4newbs.com/protonmail"
+      "protonmail": "https://tech4newbs.com/protonmail",
+      "fastmail": "https://tech4newbs.com/fastmail",
+      "ipvanish": "https://tech4newbs.com/ipvanish",
+      "deleteme": "https://tech4newbs.com/deleteme"
     }
   },
+  "deals": [
+    {
+      "id": "proton-mail",
+      "name": "Proton Mail",
+      "type": "Email",
+      "link": "protonmail",
+      "icon": "proton-mail",
+      "pitch": "Encrypted email from Switzerland. Your mailbox is stored with zero-access encryption, so not even Proton can read it.",
+      "button": "Get Proton Mail"
+    },
+    {
+      "id": "fastmail",
+      "name": "Fastmail",
+      "type": "Email",
+      "link": "fastmail",
+      "icon": "deal-fastmail",
+      "pitch": "Fast, ad-free email that never scans your inbox for advertising. Use your own domain, and sync its calendars and contacts to your phone with DAVx⁵.",
+      "button": "Get Fastmail"
+    },
+    {
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "type": "VPN",
+      "link": "protonvpn",
+      "icon": "proton-vpn",
+      "pitch": "A Swiss VPN with an audited no-logs policy and open-source apps. A solid first VPN for a GrapheneOS phone.",
+      "button": "Get Proton VPN"
+    },
+    {
+      "id": "ipvanish",
+      "name": "IPVanish",
+      "type": "VPN",
+      "link": "ipvanish",
+      "icon": "deal-ipvanish",
+      "pitch": "A fast VPN with WireGuard support and unlimited devices on one plan, so every phone and computer in the house is covered.",
+      "button": "Get IPVanish"
+    },
+    {
+      "id": "contabo",
+      "name": "Contabo",
+      "type": "Server (VPS)",
+      "link": "contabo",
+      "icon": "deal-contabo",
+      "pitch": "Affordable VPS hosting with lots of storage for the price. A great home for your own Nextcloud, Immich or Jellyfin server.",
+      "button": "Get Contabo"
+    },
+    {
+      "id": "deleteme",
+      "name": "DeleteMe",
+      "type": "Data removal",
+      "link": "deleteme",
+      "icon": "deal-deleteme",
+      "pitch": "Removes your name, address and phone number from data-broker and people-search sites, then keeps checking so they stay gone.",
+      "button": "Get DeleteMe"
+    }
+  ],
   "categories": [
     {
       "id": "app-stores",
@@ -27,8 +86,8 @@
           "howto": [
             "The download button always gets the newest stable 64-bit release from Obtainium's GitHub, which is the right one for GrapheneOS phones.",
             "Your browser may warn that the file might be harmful. It does that for downloads from GitHub's file server. This is Obtainium's official release, so tap Download anyway, then check it with AppVerifier (see the How to tab).",
-        "Prefer no warning? Tap Install from F-Droid instead. That's F-Droid's build of Obtainium, which then updates through F-Droid.",
-        "Once it's installed, tap Open in Obtainium so Obtainium keeps itself updated too."
+            "Prefer no warning? Tap Install from F-Droid instead. That's F-Droid's build of Obtainium, which then updates through F-Droid.",
+            "Once it's installed, tap Open in Obtainium so Obtainium keeps itself updated too."
           ],
           "source": { "type": "github", "url": "https://github.com/ImranR98/Obtainium" },
           "download": "https://github.com/ImranR98/Obtainium/releases/latest/download/app-arm64-v8a-release.apk",
