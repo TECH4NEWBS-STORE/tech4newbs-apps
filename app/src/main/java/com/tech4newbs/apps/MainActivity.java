@@ -50,7 +50,7 @@ public final class MainActivity extends Activity {
 
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/www/index.html";
-    private static final int BACKGROUND = 0xFF0B0B0D;
+    private static final int BACKGROUND = 0xFF070A1F;
 
     /** F-Droid clients that open market://details links: the full app and F-Droid Basic. */
     private static final String[] FDROID_CLIENTS = {"org.fdroid.fdroid", "org.fdroid.basic"};
@@ -77,6 +77,7 @@ public final class MainActivity extends Activity {
         String website = "";
         String obtainiumLink = null;
         String fdroidPackage = null;
+        String download = null;
     }
 
     // ------------------------------------------------------------------ lifecycle
@@ -86,7 +87,9 @@ public final class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        fixedLinks.put("obtainium", "https://github.com/ImranR98/Obtainium/releases/latest");
+        // Always the newest stable 64-bit Obtainium, the right build for GrapheneOS phones.
+        fixedLinks.put("obtainium",
+                "https://github.com/ImranR98/Obtainium/releases/latest/download/app-arm64-v8a-release.apk");
         fixedLinks.put("appverifier", "https://github.com/soupslurpr/AppVerifier/releases/latest");
         fixedLinks.put("channel", "https://www.youtube.com/@tech4newbs");
         fixedLinks.put("site", "https://tech4newbs.com");
@@ -171,6 +174,19 @@ public final class MainActivity extends Activity {
                     fixedLinks.put("repo", repo);
                     selfLink = "obtainium://add/" + repo;
                 }
+                // Deals and guides that apps.json links to by key (meta.links). They can add
+                // keys but never replace the built-in ones above.
+                JSONObject links = meta.optJSONObject("links");
+                if (links != null) {
+                    JSONArray keys = links.names();
+                    for (int i = 0; keys != null && i < keys.length(); i++) {
+                        String key = keys.getString(i);
+                        String url = links.optString(key, "");
+                        if (url.startsWith("https://")) {
+                            fixedLinks.putIfAbsent(key, url);
+                        }
+                    }
+                }
             }
 
             JSONArray categories = root.getJSONArray("categories");
@@ -202,6 +218,11 @@ public final class MainActivity extends Activity {
             e.sourceUrl = source.optString("url", "");
         }
         e.website = app.optString("website", "");
+
+        String download = app.optString("download", "");
+        if (download.startsWith("https://")) {
+            e.download = download;
+        }
 
         Matcher fdroid = FDROID_PAGE.matcher(app.optString("fdroid", ""));
         if (fdroid.matches()) {
@@ -331,6 +352,17 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean openSelf() {
             return selfLink != null && openIfPossible(selfLink);
+        }
+
+        /** Downloads the app's latest stable APK directly, for apps that list a download link. */
+        @JavascriptInterface
+        public boolean openDownload(String id) {
+            Entry e = entries.get(id);
+            if (e == null || e.download == null) {
+                return false;
+            }
+            openHttps(e.download);
+            return true;
         }
 
         /**

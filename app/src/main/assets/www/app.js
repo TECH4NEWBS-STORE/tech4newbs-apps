@@ -92,6 +92,10 @@
   function openSource(app) { if (bridge) bridge.openSource(app.id); else toast('Preview: would open the source page'); }
   function openWebsite(app) { if (bridge) bridge.openWebsite(app.id); else toast('Preview: would open the website'); }
   function openFixed(key) { if (bridge) bridge.openFixed(key); else toast('Preview: would open ' + key); }
+  function openDownload(app) {
+    if (!bridge) { toast('Preview: would download the latest ' + app.name); return; }
+    if (bridge.openDownload(app.id)) toast('Downloading the latest ' + app.name + '…');
+  }
   function openFdroid(app) {
     if (!bridge) { toast('Preview: would open F-Droid'); return; }
     if (!bridge.openFdroid(app.id)) toast('F-Droid isn’t installed, so its website opened instead');
@@ -166,13 +170,15 @@
       });
       if (!rows.length) return;
       shown += rows.length;
+      var promos = !q && cat.promos && cat.promos.length
+        ? h('div', { class: 'promos' }, cat.promos.map(promo)) : null;
       var list = h('ul', { class: 'cards' });
       rows.forEach(function (r) { list.appendChild(card(r.app, r.rank)); });
       box.appendChild(h('section', { class: 'section' },
         h('div', { class: 'section-head' },
           h('h2', { text: cat.title }),
           h('span', { text: rows.length + (rows.length === 1 ? ' entry' : ' entries') })),
-        list));
+        promos, list));
     });
 
     if (!shown) {
@@ -180,17 +186,36 @@
     }
   }
 
+  var AFFILIATE = 'Affiliate link: TECH4NEWBS may earn a commission, at no extra cost to you.';
+
+  // A box at the top of a section, such as "Need a server to self-host?". Opens meta.links[key].
+  function promo(p) {
+    return h('div', { class: 'promo' + (p.affiliate ? ' deal' : '') },
+      h('h3', { text: p.title }),
+      h('p', { text: p.text }),
+      h('button', { class: 'btn ' + (p.affiliate ? 'gold' : 'primary'), onclick: function () { openFixed(p.link); } },
+        icon('external'), p.button),
+      p.affiliate ? h('p', { class: 'fine', text: AFFILIATE }) : null);
+  }
+
   function card(app, rank) {
     var isSetting = app.kind === 'setting';
     var main = h('button', { class: 'card-main', 'aria-label': app.name + ', ' + app.summary, onclick: function () { openDetails(app.id); } },
       avatar(app, rank),
       h('div', { class: 'card-text' },
-        h('div', { class: 'card-name' }, h('span', { text: app.name }), isSetting ? h('span', { class: 'pill', text: 'Setting' }) : null),
+        h('div', { class: 'card-name' }, h('span', { text: app.name }),
+          isSetting ? h('span', { class: 'pill', text: 'Setting' }) : null,
+          app.offer ? h('span', { class: 'pill deal', text: 'Deal' }) : null),
         h('p', { class: 'card-sum', text: app.summary })));
     var act = h('button', {
       class: 'act',
-      'aria-label': isSetting ? 'Open ' + app.name + ' website' : 'Open ' + app.name + ' in Obtainium',
-      onclick: function () { if (isSetting) openWebsiteOrSource(app); else openObtainium(app); }
+      'aria-label': isSetting ? 'Open ' + app.name + ' website'
+        : app.download ? 'Download the latest ' + app.name : 'Open ' + app.name + ' in Obtainium',
+      onclick: function () {
+        if (isSetting) openWebsiteOrSource(app);
+        else if (app.download) openDownload(app);
+        else openObtainium(app);
+      }
     }, icon(isSetting ? 'external' : 'download'));
     return h('li', { class: 'card' }, main, act);
   }
@@ -257,7 +282,11 @@
         'Open ' + hostOf(app.source.url), icon('external')));
     } else {
       nodes.push(copyRow('Source', app.source.url, function () { copyLink(app, 'source', 'source address'); }));
-      nodes.push(h('button', { class: 'btn primary block-btn', onclick: function () { openObtainium(app); } },
+      if (app.download) {
+        nodes.push(h('button', { class: 'btn primary block-btn', onclick: function () { openDownload(app); } },
+          icon('download'), 'Download latest APK'));
+      }
+      nodes.push(h('button', { class: 'btn block-btn' + (app.download ? '' : ' primary'), onclick: function () { openObtainium(app); } },
         icon('download'), 'Open in Obtainium'));
       if (app.fdroid) {
         nodes.push(h('button', { class: 'btn block-btn', onclick: function () { openFdroid(app); } },
@@ -271,6 +300,14 @@
           icon('external'), 'Website'));
       }
     }
+    if (app.offer) {
+      var o = app.offer;
+      nodes.push(h('div', { class: 'offer' },
+        h('h3', { text: o.title }),
+        h('p', { text: o.text }),
+        h('button', { class: 'btn gold', onclick: function () { openFixed(o.link); } }, icon('external'), o.button),
+        o.affiliate ? h('p', { class: 'fine', text: AFFILIATE }) : null));
+    }
     openSheet(nodes);
   }
 
@@ -279,7 +316,7 @@
       h('div', { class: 'block' },
         h('h3', { text: 'Obtainium isn’t installed' }),
         h('p', { text: 'This list hands every app to Obtainium, which does the installing and updating. Install it once, then come back and tap again.' })),
-      h('button', { class: 'btn primary block-btn', onclick: function () { openFixed('obtainium'); } }, icon('external'), 'Get Obtainium'),
+      h('button', { class: 'btn primary block-btn', onclick: function () { openFixed('obtainium'); } }, icon('download'), 'Download Obtainium'),
       h('button', { class: 'btn block-btn', onclick: function () { closeSheet(); show('guide'); } }, 'Read the how-to')
     ]);
   }
@@ -306,8 +343,9 @@
       : null;
 
     box.appendChild(step(++n, 'Install Obtainium', [
-      'Obtainium installs and updates apps straight from their developers. You only install it once.'
-    ], h('div', null, status, h('button', { class: 'btn primary', onclick: function () { openFixed('obtainium'); } }, icon('external'), 'Get Obtainium'))));
+      'Obtainium installs and updates apps straight from their developers. You only install it once.',
+      'The button downloads the newest stable version from Obtainium’s GitHub. Open the download and tap Install.'
+    ], h('div', null, status, h('button', { class: 'btn primary', onclick: function () { openFixed('obtainium'); } }, icon('download'), 'Download Obtainium'))));
 
     var fp = data.meta && data.meta.obtainiumCertSha256;
     box.appendChild(step(++n, 'Check it’s genuine', [
@@ -318,7 +356,7 @@
       h('button', { class: 'btn', onclick: function () { openFixed('appverifier'); } }, icon('external'), 'Get AppVerifier'))));
 
     box.appendChild(step(++n, 'Add an app', [
-      'On the Apps tab, tap the red arrow next to any app. Obtainium opens with that app’s address filled in. Tap Add, then Install.'
+      'On the Apps tab, tap the arrow next to any app. Obtainium opens with that app’s address filled in. Tap Add, then Install.'
     ]));
 
     box.appendChild(step(++n, 'Allow installs, once', [
@@ -326,7 +364,7 @@
     ]));
 
     box.appendChild(step(++n, 'Use one source per app', [
-      'The red arrow gets each app straight from its developer, through Obtainium. If you prefer F-Droid, open the app’s card and tap Install from F-Droid instead.',
+      'The arrow gets each app straight from its developer, through Obtainium. If you prefer F-Droid, open the app’s card and tap Install from F-Droid instead.',
       'F-Droid builds and the developer’s own builds are usually signed with different keys, so they can’t update each other. Pick one source per app. If you already have an app from another source, uninstall it first.'
     ]));
 
@@ -366,7 +404,8 @@
     ]));
 
     box.appendChild(block('Privacy', [
-      'No ads, no accounts, no analytics. This app has no internet permission, so it can’t send anything anywhere. When you tap a button it hands a link to Obtainium or your browser, and that is all.'
+      'No ads, no accounts, no analytics. This app has no internet permission, so it can’t send anything anywhere. When you tap a button it hands a link to Obtainium, F-Droid or your browser, and that is all.',
+      'A few buttons, marked as affiliate links, open deals that support the channel. Using them is entirely optional.'
     ]));
 
     var certNode = meta.certSha256

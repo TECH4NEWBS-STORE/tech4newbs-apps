@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0B0B0D</color>
-    <color name="icon_bg">#0B0B0D</color>
-    <color name="icon_light">#F4F2EE</color>
-    <color name="icon_red">#FF3131</color>
+    <!-- The deep navy of the TECH4NEWBS badge. -->
+    <color name="bg">#070A1F</color>
+    <color name="icon_bg">#070A1F</color>
 </resources>

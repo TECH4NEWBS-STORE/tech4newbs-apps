@@ -53,6 +53,21 @@ def main(argv):
     else:
         (errors if release else warnings).append("meta.certSha256 is empty (set it before a release)")
 
+    links = meta.get("links", {})
+    if not isinstance(links, dict):
+        err("meta.links must be an object of key: https URL")
+        links = {}
+    for key, url in links.items():
+        if not SLUG.match(key) or not str(url).startswith("https://"):
+            err(f"meta.links.{key}: key must be a slug and the value an https URL")
+
+    def check_link_box(where, box, kind):
+        for field in ("link", "title", "text", "button"):
+            if not str(box.get(field, "")).strip():
+                err(f"{where}: {kind} is missing '{field}'")
+        if box.get("link") and box["link"] not in links:
+            err(f"{where}: {kind} link '{box.get('link')}' is not in meta.links")
+
     seen_ids, total, rankless = set(), 0, 0
     categories = data.get("categories", [])
     if not categories:
@@ -68,6 +83,8 @@ def main(argv):
             err(f"category {cid}: missing title")
         if not cat.get("apps"):
             err(f"category {cid}: has no apps")
+        for promo in cat.get("promos", []):
+            check_link_box(f"category {cid}", promo, "promo")
 
         for app in cat.get("apps", []):
             total += 1
@@ -99,6 +116,11 @@ def main(argv):
             if stype == "github":
                 if u.netloc != "github.com" or len([p for p in u.path.split("/") if p]) != 2:
                     err(f"{where}: github source should look like https://github.com/<owner>/<repo>")
+
+            if "download" in app and not str(app["download"]).startswith("https://"):
+                err(f"{where}: download must be an https URL")
+            if "offer" in app:
+                check_link_box(where, app["offer"], "offer")
 
             fdroid = app.get("fdroid")
             if fdroid is not None and not FDROID_PAGE.match(str(fdroid)):
