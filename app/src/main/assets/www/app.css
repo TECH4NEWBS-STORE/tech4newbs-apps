@@ -151,6 +151,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .promo h3 { margin: 0 0 4px; font: 400 18px/1.2 var(--display); }
 .promo p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
 .promo .btn { display: flex; width: 100%; height: 42px; }
+.bulk { margin-top: 18px; }
+.bulk .btn { margin-top: 0; }
 .fine { margin: 8px 0 0 !important; color: var(--muted); font-size: 12px !important; }
 .callout p { margin: 0 0 6px; }
 .callout p:last-child { margin: 0; }

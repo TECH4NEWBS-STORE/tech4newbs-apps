@@ -47,12 +47,14 @@ A normal app needs only this:
   "id": "olauncher",
   "name": "Olauncher",
   "kind": "app",
+  "package": "app.olauncher",
   "summary": "A minimal, text-based launcher that reduces distractions.",
   "source": { "type": "github", "url": "https://github.com/tanujnotes/Olauncher" },
   "fdroid": "https://f-droid.org/packages/app.olauncher/"
 }
 ```
 
+- **`package`** is the Android package name inside the APK the source delivers (it can differ between the developer's build and F-Droid's). Obtainium needs it for **Add all to Obtainium**, which imports every app, or one section, in a single `obtainium://apps/` link.
 - **`source`** is where Obtainium gets the app. Prefer the developer's own GitHub releases; use the F-Droid page only when the developer doesn't publish APKs. The Obtainium link is `obtainium://add/<source url>`, which opens Obtainium's Add App page with the address filled in. `source.type` is `fdroid`, `github`, `fdroid-repo` or `website`.
 - **`fdroid`** (optional) is the app's page on f-droid.org. It adds an **Install from F-Droid** button that opens the app in the F-Droid app, or on f-droid.org if F-Droid isn't installed.
 - **`download`** (optional) is an always-latest direct APK link, such as `https://github.com/<owner>/<repo>/releases/latest/download/<fixed-file-name>.apk`. The arrow then downloads the APK instead of opening Obtainium. Use it only when the file name never changes between releases.

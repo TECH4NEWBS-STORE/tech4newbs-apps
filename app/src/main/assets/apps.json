@@ -22,6 +22,7 @@
           "id": "obtainium",
           "name": "Obtainium",
           "kind": "app",
+          "package": "dev.imranr.obtainium",
           "summary": "Installs and updates apps straight from their developers. Every download arrow on this list uses it.",
           "howto": [
             "The download button always gets the newest stable 64-bit release from Obtainium's GitHub, which is the right one for GrapheneOS phones.",
@@ -45,6 +46,7 @@
           "id": "fdroid",
           "name": "F-Droid",
           "kind": "app",
+          "package": "org.fdroid.fdroid",
           "summary": "A store for free and open-source apps.",
           "howto": [
             "The download button always gets the newest stable F-Droid straight from f-droid.org, its official home. F-Droid isn't published on GitHub."
@@ -56,6 +58,7 @@
           "id": "aurora-store",
           "name": "Aurora Store",
           "kind": "app",
+          "package": "com.aurora.store",
           "summary": "A Google Play client that installs Play apps without a Google account.",
           "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.aurora.store/" },
           "fdroid": "https://f-droid.org/packages/com.aurora.store/"
@@ -70,6 +73,7 @@
           "id": "bitwarden",
           "name": "Bitwarden",
           "kind": "app",
+          "package": "com.x8bit.bitwarden",
           "summary": "An open-source password manager that syncs your logins across devices.",
           "howto": [
             "Bitwarden publishes its own F-Droid repository, so Obtainium needs a few extra settings.",
@@ -92,6 +96,7 @@
           "id": "ente-auth",
           "name": "Ente Auth",
           "kind": "app",
+          "package": "io.ente.auth.independent",
           "summary": "A free, open-source two-factor authenticator for all your devices.",
           "source": { "type": "github", "url": "https://github.com/ente-io/ente" },
           "fdroid": "https://f-droid.org/packages/io.ente.auth/",
@@ -108,6 +113,7 @@
           "id": "proton-vpn",
           "name": "Proton VPN",
           "kind": "app",
+          "package": "ch.protonvpn.android",
           "summary": "An open-source VPN with a free plan and an audited no-logs policy.",
           "source": { "type": "github", "url": "https://github.com/ProtonVPN/android-app" },
           "fdroid": "https://f-droid.org/packages/ch.protonvpn.android/",
@@ -131,6 +137,7 @@
           "id": "rethink-dns",
           "name": "Rethink DNS + Firewall",
           "kind": "app",
+          "package": "com.celzero.bravedns",
           "summary": "Blocks ads, trackers and any app you choose from reaching the internet, using encrypted DNS.",
           "note": "Rethink works as a local VPN, so it can't run at the same time as another VPN app such as Proton VPN. If you need both, Rethink can send its traffic through a WireGuard config.",
           "source": { "type": "github", "url": "https://github.com/celzero/rethink-app" },
@@ -148,6 +155,7 @@
           "id": "privacy-friendly-qr-scanner",
           "name": "Privacy Friendly QR Scanner",
           "kind": "app",
+          "package": "com.secuso.privacyFriendlyCodeScanner",
           "summary": "A QR scanner with minimal permissions that shows the domain of scanned links.",
           "source": { "type": "github", "url": "https://github.com/SecUSo/privacy-friendly-qr-scanner" },
           "fdroid": "https://f-droid.org/packages/com.secuso.privacyFriendlyCodeScanner/"
@@ -162,6 +170,7 @@
           "id": "proton-mail",
           "name": "Proton Mail",
           "kind": "app",
+          "package": "ch.protonmail.android",
           "summary": "End-to-end encrypted email from the makers of Proton VPN, based in Switzerland.",
           "source": { "type": "github", "url": "https://github.com/ProtonMail/android-mail" },
           "offer": {
@@ -176,6 +185,7 @@
           "id": "thunderbird",
           "name": "Thunderbird",
           "kind": "app",
+          "package": "net.thunderbird.android",
           "summary": "A free, open-source email app for any standard IMAP provider.",
           "source": { "type": "github", "url": "https://github.com/thunderbird/thunderbird-android" },
           "fdroid": "https://f-droid.org/packages/net.thunderbird.android/"
@@ -190,6 +200,7 @@
           "id": "signal",
           "name": "Signal",
           "kind": "app",
+          "package": "org.thoughtcrime.securesms",
           "summary": "Private messages and calls, end-to-end encrypted by default.",
           "source": { "type": "github", "url": "https://github.com/signalapp/Signal-Android" }
         }
@@ -203,6 +214,7 @@
           "id": "refra",
           "name": "ReFra",
           "kind": "app",
+          "package": "com.dot.gallery",
           "summary": "An open-source photo gallery built with Material 3 and Jetpack Compose.",
           "note": "Want a gallery with no network access at all? ReFra also publishes an \"offline\" build, without the map and cloud features, on its GitHub releases page.",
           "source": { "type": "github", "url": "https://github.com/IacobIonut01/ReFra" },
@@ -220,6 +232,7 @@
           "id": "aves-libre",
           "name": "Aves Libre",
           "kind": "app",
+          "package": "deckers.thibault.aves.libre",
           "summary": "A fast gallery and metadata explorer for photos and videos, with no Google code.",
           "source": { "type": "github", "url": "https://github.com/deckerst/aves" },
           "fdroid": "https://f-droid.org/packages/deckers.thibault.aves.libre/",
@@ -236,6 +249,7 @@
           "id": "lightcraft",
           "name": "LightCraft",
           "kind": "app",
+          "package": "io.github.artcraftandroid.lightcraft",
           "summary": "A non-destructive photo and RAW editor: a private, open-source alternative to Lightroom.",
           "note": "Beta. An independent Android port of the LightCraft desktop editor, built on the same open-source engine by a different team.",
           "source": { "type": "github", "url": "https://github.com/bearcraft-studios/lightcraft-android" },
@@ -259,6 +273,7 @@
           "id": "fossify-calendar",
           "name": "Fossify Calendar",
           "kind": "app",
+          "package": "org.fossify.calendar",
           "summary": "A private, ad-free calendar for planning and reminders.",
           "source": { "type": "github", "url": "https://github.com/FossifyOrg/Calendar" },
           "fdroid": "https://f-droid.org/packages/org.fossify.calendar/"
@@ -267,6 +282,7 @@
           "id": "tasks-org",
           "name": "Tasks.org",
           "kind": "app",
+          "package": "org.tasks",
           "summary": "Private, ad-free to-do lists with optional CalDAV, Google Tasks or EteSync sync.",
           "source": { "type": "github", "url": "https://github.com/tasks/tasks" },
           "fdroid": "https://f-droid.org/packages/org.tasks/",
@@ -283,6 +299,7 @@
           "id": "davx5",
           "name": "DAVx⁵",
           "kind": "app",
+          "package": "at.bitfire.davdroid",
           "summary": "Syncs calendars, tasks and contacts from CalDAV and CardDAV servers.",
           "source": { "type": "github", "url": "https://github.com/bitfireAT/davx5-ose" },
           "fdroid": "https://f-droid.org/packages/at.bitfire.davdroid/"
@@ -291,6 +308,7 @@
           "id": "icsx5",
           "name": "ICSx⁵",
           "kind": "app",
+          "package": "at.bitfire.icsdroid",
           "summary": "Subscribes to Webcal (.ics) calendars such as fixtures or holidays.",
           "source": { "type": "github", "url": "https://github.com/bitfireAT/icsx5" },
           "fdroid": "https://f-droid.org/packages/at.bitfire.icsdroid/"
@@ -320,6 +338,7 @@
           "id": "nextcloud",
           "name": "Nextcloud",
           "kind": "app",
+          "package": "com.nextcloud.client",
           "summary": "Syncs files with your own server and can auto-upload camera photos.",
           "source": { "type": "github", "url": "https://github.com/nextcloud/android" },
           "fdroid": "https://f-droid.org/packages/com.nextcloud.client/",
@@ -336,6 +355,7 @@
           "id": "nextcloud-memories",
           "name": "Nextcloud Memories",
           "kind": "app",
+          "package": "gallery.memories",
           "summary": "Android client for the Memories photo manager on your Nextcloud server.",
           "source": { "type": "fdroid", "url": "https://f-droid.org/packages/gallery.memories/" },
           "fdroid": "https://f-droid.org/packages/gallery.memories/"
@@ -344,6 +364,7 @@
           "id": "jellyfin",
           "name": "Jellyfin",
           "kind": "app",
+          "package": "org.jellyfin.mobile",
           "summary": "The mobile client for the Jellyfin media server.",
           "source": { "type": "github", "url": "https://github.com/jellyfin/jellyfin-android" },
           "fdroid": "https://f-droid.org/packages/org.jellyfin.mobile/",
@@ -360,6 +381,7 @@
           "id": "navic",
           "name": "Navic",
           "kind": "app",
+          "package": "paige.navic",
           "summary": "An open-source music player for the Navidrome server.",
           "source": { "type": "github", "url": "https://github.com/paigely/Navic" },
           "obtainium": {
@@ -381,6 +403,7 @@
           "id": "organic-maps",
           "name": "Organic Maps",
           "kind": "app",
+          "package": "app.organicmaps.web",
           "summary": "Offline maps with GPS navigation.",
           "source": { "type": "github", "url": "https://github.com/organicmaps/organicmaps" },
           "fdroid": "https://f-droid.org/packages/app.organicmaps/"
@@ -389,6 +412,7 @@
           "id": "vela-maps",
           "name": "Vela Maps",
           "kind": "app",
+          "package": "app.vela",
           "summary": "A degoogled maps and navigation app for GrapheneOS that needs no account.",
           "source": { "type": "github", "url": "https://github.com/PimpinPumpkin/Vela" },
           "obtainium": {
@@ -404,6 +428,7 @@
           "id": "geoshare",
           "name": "GeoShare",
           "kind": "app",
+          "package": "page.ooooo.geoshare",
           "summary": "Converts shared Google Maps links so they open in your preferred map app.",
           "source": { "type": "github", "url": "https://github.com/jakubvalenta/geoshare" },
           "fdroid": "https://f-droid.org/packages/page.ooooo.geoshare/"
@@ -412,6 +437,7 @@
           "id": "gmaps-wv",
           "name": "GMaps WV",
           "kind": "app",
+          "package": "us.spotco.maps",
           "summary": "Google Maps in a locked-down web view, without installing the Google Maps app.",
           "source": { "type": "fdroid", "url": "https://f-droid.org/packages/us.spotco.maps/" },
           "fdroid": "https://f-droid.org/packages/us.spotco.maps/"
@@ -426,6 +452,7 @@
           "id": "localsend",
           "name": "LocalSend",
           "kind": "app",
+          "package": "org.localsend.localsend_app",
           "summary": "Sends files to nearby devices over Wi-Fi, without the cloud.",
           "source": { "type": "github", "url": "https://github.com/localsend/localsend" },
           "fdroid": "https://f-droid.org/packages/org.localsend.localsend_app/",
@@ -442,6 +469,7 @@
           "id": "audile",
           "name": "Audile",
           "kind": "app",
+          "package": "com.mrsep.musicrecognizer",
           "summary": "An open-source song recognizer that uses online services.",
           "source": { "type": "github", "url": "https://github.com/aleksey-saenko/MusicRecognizer" },
           "fdroid": "https://f-droid.org/packages/com.mrsep.musicrecognizer/"
@@ -450,6 +478,7 @@
           "id": "breezy-weather",
           "name": "Breezy Weather",
           "kind": "app",
+          "package": "org.breezyweather",
           "summary": "A feature-rich weather app with multiple data sources.",
           "source": { "type": "github", "url": "https://github.com/breezy-weather/breezy-weather" },
           "fdroid": "https://f-droid.org/packages/org.breezyweather/",
@@ -466,6 +495,7 @@
           "id": "chatlaunch",
           "name": "ChatLaunch for WhatsApp",
           "kind": "app",
+          "package": "dev.theolm.wwc",
           "summary": "Starts a WhatsApp chat with a number without saving the contact.",
           "source": { "type": "github", "url": "https://github.com/theolm/WhatsAppNoContact" },
           "fdroid": "https://f-droid.org/packages/dev.theolm.wwc/"
@@ -474,6 +504,7 @@
           "id": "fossify-voice-recorder",
           "name": "Fossify Voice Recorder",
           "kind": "app",
+          "package": "org.fossify.voicerecorder",
           "summary": "An open-source, ad-free audio recorder.",
           "source": { "type": "github", "url": "https://github.com/FossifyOrg/Voice-Recorder" },
           "fdroid": "https://f-droid.org/packages/org.fossify.voicerecorder/"
@@ -482,6 +513,7 @@
           "id": "translateyou",
           "name": "TranslateYou",
           "kind": "app",
+          "package": "com.bnyro.translate",
           "summary": "A privacy-focused translator with a Material You design.",
           "source": { "type": "github", "url": "https://github.com/you-apps/TranslateYou" },
           "fdroid": "https://f-droid.org/packages/com.bnyro.translate/"
@@ -490,6 +522,7 @@
           "id": "duckassist",
           "name": "duckAssist",
           "kind": "app",
+          "package": "org.duckassist.app",
           "summary": "A lightweight Duck.ai wrapper that can act as your default assistant.",
           "source": { "type": "github", "url": "https://github.com/diekaiju/duckAssist" },
           "fdroid": "https://f-droid.org/packages/org.duckassist.app/"
@@ -504,6 +537,7 @@
           "id": "olauncher",
           "name": "Olauncher",
           "kind": "app",
+          "package": "app.olauncher",
           "summary": "A minimal, text-based launcher that reduces distractions.",
           "source": { "type": "github", "url": "https://github.com/tanujnotes/Olauncher" },
           "fdroid": "https://f-droid.org/packages/app.olauncher/"
@@ -512,6 +546,7 @@
           "id": "futo-keyboard",
           "name": "FUTO Keyboard",
           "kind": "app",
+          "package": "org.futo.inputmethod.latin",
           "summary": "An offline keyboard with swipe typing and voice input.",
           "note": "Still in active development, and sold under a one-time-payment license.",
           "source": { "type": "github", "url": "https://github.com/futo-org/android-keyboard" }

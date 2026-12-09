@@ -117,6 +117,17 @@ def main(argv):
                 if u.netloc != "github.com" or len([p for p in u.path.split("/") if p]) != 2:
                     err(f"{where}: github source should look like https://github.com/<owner>/<repo>")
 
+            # The package name inside the APK. Obtainium needs it to import apps in bulk and to
+            # recognise apps that are already installed.
+            pkg = app.get("package")
+            if kind == "app":
+                if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+", str(pkg or "")):
+                    err(f"{where}: package must be the app's Android package name, e.g. org.example.app")
+                elif app.get("obtainium") and app["obtainium"].get("id") != pkg:
+                    err(f"{where}: obtainium.id must equal package ({pkg})")
+                elif stype == "fdroid" and f"/packages/{pkg}/" not in surl:
+                    err(f"{where}: an F-Droid source must be the page for package {pkg}")
+
             if "download" in app and not str(app["download"]).startswith("https://"):
                 err(f"{where}: download must be an https URL")
             if "offer" in app:

@@ -92,6 +92,11 @@
   function openSource(app) { if (bridge) bridge.openSource(app.id); else toast('Preview: would open the source page'); }
   function openWebsite(app) { if (bridge) bridge.openWebsite(app.id); else toast('Preview: would open the website'); }
   function openFixed(key) { if (bridge) bridge.openFixed(key); else toast('Preview: would open ' + key); }
+  // groupId is a category id, or 'all' for the whole list.
+  function openManyInObtainium(groupId) {
+    if (!bridge) { toast('Preview: would add these apps to Obtainium'); return; }
+    if (!bridge.openManyInObtainium(groupId)) showMissingObtainium();
+  }
   function openDownload(app) {
     if (!bridge) { toast('Preview: would download the latest ' + app.name); return; }
     if (bridge.openDownload(app.id)) toast('Downloading the latest ' + app.name + '…');
@@ -156,11 +161,29 @@
     });
   }
 
+  // "Add all to Obtainium" at the top of the list: every app, or the selected section's.
+  function bulkAdd(q) {
+    if (q) return null;
+    var cats = data.categories.filter(function (c) { return state.category === 'all' || state.category === c.id; });
+    var n = 0;
+    cats.forEach(function (c) { c.apps.forEach(function (a) { if (a.kind === 'app') n++; }); });
+    if (n < 2) return null;
+    var label = state.category === 'all'
+      ? 'Add all ' + n + ' apps to Obtainium'
+      : 'Add all ' + n + ' ' + cats[0].title + ' apps to Obtainium';
+    return h('div', { class: 'bulk' },
+      h('button', { class: 'btn primary block-btn', onclick: function () { openManyInObtainium(state.category); } },
+        icon('download'), label),
+      h('p', { class: 'fine', text: 'Obtainium asks before adding them. Nothing is installed until you install the ones you want from Obtainium’s list.' }));
+  }
+
   function renderList() {
     var box = $('#list');
     var q = state.query.trim().toLowerCase();
     var shown = 0;
     box.textContent = '';
+    var bulk = bulkAdd(q);
+    if (bulk) box.appendChild(bulk);
 
     data.categories.forEach(function (cat) {
       if (state.category !== 'all' && state.category !== cat.id) return;
@@ -357,7 +380,8 @@
       h('button', { class: 'btn', onclick: function () { openFixed('appverifier'); } }, icon('external'), 'Get AppVerifier'))));
 
     box.appendChild(step(++n, 'Add an app', [
-      'On the Apps tab, tap the arrow next to any app. Obtainium opens with that app’s address filled in. Tap Add, then Install.'
+      'On the Apps tab, tap the arrow next to any app. Obtainium opens with that app’s address filled in. Tap Add, then Install.',
+      'Want lots of them? Tap Add all … to Obtainium at the top of the Apps tab (or of a section, after picking it above). Obtainium imports them in one go, and you install the ones you want from its list.'
     ]));
 
     box.appendChild(step(++n, 'Allow installs, once', [

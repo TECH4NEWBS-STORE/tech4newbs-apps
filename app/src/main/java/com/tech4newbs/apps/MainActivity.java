@@ -31,7 +31,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -68,6 +71,9 @@ public final class MainActivity extends Activity {
     /** One entry per app in apps.json, keyed by its id. */
     private final Map<String, Entry> entries = new HashMap<String, Entry>();
 
+    /** App ids per category, in list order, for "add all to Obtainium". Key "all" holds every app. */
+    private final Map<String, List<String>> groups = new LinkedHashMap<String, List<String>>();
+
     private String dataJson = "{\"schema\":1,\"categories\":[]}";
     private String selfLink = null;
     private WebView web;
@@ -78,6 +84,8 @@ public final class MainActivity extends Activity {
         String obtainiumLink = null;
         String fdroidPackage = null;
         String download = null;
+        /** This app as one entry of an Obtainium import, or null if it can't be imported. */
+        JSONObject importConfig = null;
     }
 
     // ------------------------------------------------------------------ lifecycle
@@ -189,18 +197,30 @@ public final class MainActivity extends Activity {
                 }
             }
 
+            List<String> all = new ArrayList<String>();
+            groups.put("all", all);
             JSONArray categories = root.getJSONArray("categories");
             for (int i = 0; i < categories.length(); i++) {
-                JSONArray apps = categories.getJSONObject(i).getJSONArray("apps");
+                JSONObject category = categories.getJSONObject(i);
+                List<String> group = new ArrayList<String>();
+                JSONArray apps = category.getJSONArray("apps");
                 for (int j = 0; j < apps.length(); j++) {
                     JSONObject app = apps.getJSONObject(j);
-                    entries.put(app.getString("id"), toEntry(app));
+                    Entry e = toEntry(app);
+                    entries.put(app.getString("id"), e);
+                    if (e.importConfig != null) {
+                        group.add(app.getString("id"));
+                        all.add(app.getString("id"));
+                    }
                 }
+                groups.put(category.getString("id"), group);
             }
         } catch (IOException e) {
             entries.clear();
+            groups.clear();
         } catch (JSONException e) {
             entries.clear();
+            groups.clear();
         }
     }
 
@@ -238,9 +258,22 @@ public final class MainActivity extends Activity {
                 copy.put("additionalSettings", settings.toString());
             }
             e.obtainiumLink = "obtainium://app/" + Uri.encode(copy.toString());
+            e.importConfig = copy;
         } else if (source != null && !"website".equals(source.optString("type"))
                 && e.sourceUrl.startsWith("https://")) {
             e.obtainiumLink = "obtainium://add/" + e.sourceUrl;
+            String pkg = app.optString("package", "");
+            if (!pkg.isEmpty()) {
+                // The smallest app entry Obtainium imports; it fills in its usual defaults.
+                JSONObject c = new JSONObject();
+                c.put("id", pkg);
+                c.put("url", e.sourceUrl);
+                c.put("author", "github".equals(source.optString("type"))
+                        ? Uri.parse(e.sourceUrl).getPathSegments().get(0) : "F-Droid");
+                c.put("name", app.optString("name", pkg));
+                c.put("additionalSettings", "{}");
+                e.importConfig = c;
+            }
         }
         return e;
     }
@@ -346,6 +379,24 @@ public final class MainActivity extends Activity {
         public boolean openObtainium(String id) {
             Entry e = entries.get(id);
             return e != null && e.obtainiumLink != null && openIfPossible(e.obtainiumLink);
+        }
+
+        /**
+         * Adds every app in a category ("all" for the whole list) to Obtainium in one go, as a
+         * single obtainium://apps/ import. Obtainium asks before importing; nothing is installed
+         * until you choose to.
+         */
+        @JavascriptInterface
+        public boolean openManyInObtainium(String categoryId) {
+            List<String> ids = groups.get(categoryId);
+            if (ids == null || ids.isEmpty()) {
+                return false;
+            }
+            JSONArray list = new JSONArray();
+            for (String id : ids) {
+                list.put(entries.get(id).importConfig);
+            }
+            return openIfPossible("obtainium://apps/" + Uri.encode(list.toString()));
         }
 
         /** Adds this app itself to Obtainium, so list updates arrive like any other update. */
