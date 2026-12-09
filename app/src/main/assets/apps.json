@@ -9,7 +9,8 @@
     "links": {
       "protonvpn": "https://tech4newbs.com/protonvpn",
       "contabo": "https://tech4newbs.com/contabo",
-      "selfhost-guides": "https://tech4newbs.com/self-hosted-vps"
+      "selfhost-guides": "https://tech4newbs.com/self-hosted-vps",
+      "protonmail": "https://tech4newbs.com/protonmail"
     }
   },
   "categories": [
@@ -125,14 +126,6 @@
           }
         },
         {
-          "id": "thunderbird",
-          "name": "Thunderbird",
-          "kind": "app",
-          "summary": "A free, open-source email app for any standard IMAP provider.",
-          "source": { "type": "github", "url": "https://github.com/thunderbird/thunderbird-android" },
-          "fdroid": "https://f-droid.org/packages/net.thunderbird.android/"
-        },
-        {
           "id": "rethink-dns",
           "name": "Rethink DNS + Firewall",
           "kind": "app",
@@ -156,7 +149,41 @@
           "summary": "A QR scanner with minimal permissions that shows the domain of scanned links.",
           "source": { "type": "github", "url": "https://github.com/SecUSo/privacy-friendly-qr-scanner" },
           "fdroid": "https://f-droid.org/packages/com.secuso.privacyFriendlyCodeScanner/"
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "title": "Mail",
+      "apps": [
+        {
+          "id": "proton-mail",
+          "name": "Proton Mail",
+          "kind": "app",
+          "summary": "End-to-end encrypted email from the makers of Proton VPN, based in Switzerland.",
+          "source": { "type": "github", "url": "https://github.com/ProtonMail/android-mail" },
+          "offer": {
+            "link": "protonmail",
+            "title": "Proton Mail deal",
+            "text": "Want more storage, your own domain or more addresses? Get a paid plan at a discount through my link, and support the channel at the same time.",
+            "button": "Get the Proton Mail deal",
+            "affiliate": true
+          }
         },
+        {
+          "id": "thunderbird",
+          "name": "Thunderbird",
+          "kind": "app",
+          "summary": "A free, open-source email app for any standard IMAP provider.",
+          "source": { "type": "github", "url": "https://github.com/thunderbird/thunderbird-android" },
+          "fdroid": "https://f-droid.org/packages/net.thunderbird.android/"
+        }
+      ]
+    },
+    {
+      "id": "messaging-calls",
+      "title": "Messaging and calls",
+      "apps": [
         {
           "id": "signal",
           "name": "Signal",
