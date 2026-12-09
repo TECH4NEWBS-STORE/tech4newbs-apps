@@ -12,6 +12,9 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="obtainium" />
         </intent>
+        <!-- Lets the "Install from F-Droid" button see whether an F-Droid app is installed. -->
+        <package android:name="org.fdroid.fdroid" />
+        <package android:name="org.fdroid.basic" />
     </queries>
 
     <application

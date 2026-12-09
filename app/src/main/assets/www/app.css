@@ -60,7 +60,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outli
 .card-main { display: flex; align-items: center; gap: 14px; padding: 12px 6px 12px 12px; min-width: 0; border-radius: 18px 0 0 18px; }
 .card-main:active { background: var(--surface-2); }
 .avatar { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font: 400 22px/1 var(--display); }
-.rank { position: absolute; top: -6px; left: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); font: 600 11px/18px system-ui, sans-serif; text-align: center; }
+.avatar .letter { line-height: 1; }
+.avatar img { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); border-radius: inherit; object-fit: cover; }
+.avatar.has-icon { background: transparent; border-color: transparent; }
+.avatar.has-icon .letter { visibility: hidden; }
+.rank { z-index: 1; position: absolute; top: -6px; left: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); font: 600 11px/18px system-ui, sans-serif; text-align: center; }
 .rank.first { background: var(--red); border-color: var(--red); color: #fff; }
 .card-text { min-width: 0; }
 .card-name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; }

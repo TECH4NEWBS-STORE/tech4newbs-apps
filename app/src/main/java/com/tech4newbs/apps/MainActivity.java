@@ -33,6 +33,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * The whole Android side of TECH4NEWBS Apps.
@@ -49,6 +51,11 @@ public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/www/index.html";
     private static final int BACKGROUND = 0xFF0B0B0D;
+
+    /** F-Droid clients that open market://details links: the full app and F-Droid Basic. */
+    private static final String[] FDROID_CLIENTS = {"org.fdroid.fdroid", "org.fdroid.basic"};
+    private static final Pattern FDROID_PAGE =
+            Pattern.compile("^https://f-droid\\.org/packages/([A-Za-z0-9_.]+)/$");
 
     /** The page may only load its own files. Mirrors the CSP in index.html. */
     private static final String CSP = "default-src 'none'; script-src 'self'; style-src 'self'; "
@@ -69,6 +76,7 @@ public final class MainActivity extends Activity {
         String sourceUrl = "";
         String website = "";
         String obtainiumLink = null;
+        String fdroidPackage = null;
     }
 
     // ------------------------------------------------------------------ lifecycle
@@ -195,6 +203,11 @@ public final class MainActivity extends Activity {
         }
         e.website = app.optString("website", "");
 
+        Matcher fdroid = FDROID_PAGE.matcher(app.optString("fdroid", ""));
+        if (fdroid.matches()) {
+            e.fdroidPackage = fdroid.group(1);
+        }
+
         JSONObject config = app.optJSONObject("obtainium");
         if (config != null) {
             JSONObject copy = new JSONObject(config.toString());
@@ -318,6 +331,28 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean openSelf() {
             return selfLink != null && openIfPossible(selfLink);
+        }
+
+        /**
+         * Opens the app's page in the F-Droid app, for people who prefer to install from there.
+         * Returns false when no F-Droid app is installed; then f-droid.org opens in the browser.
+         */
+        @JavascriptInterface
+        public boolean openFdroid(String id) {
+            Entry e = entries.get(id);
+            if (e == null || e.fdroidPackage == null) {
+                return false;
+            }
+            for (String client : FDROID_CLIENTS) {
+                Intent intent = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("market://details?id=" + e.fdroidPackage)).setPackage(client);
+                if (canOpen(intent)) {
+                    launch(intent);
+                    return true;
+                }
+            }
+            openHttps("https://f-droid.org/packages/" + e.fdroidPackage + "/");
+            return false;
         }
 
         /** kind is "obtainium" (the obtainium:// link) or "source" (the plain source address). */

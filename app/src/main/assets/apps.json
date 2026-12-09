@@ -24,7 +24,8 @@
           "name": "Aurora Store",
           "kind": "app",
           "summary": "A Google Play client that installs Play apps without a Google account.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.aurora.store/" }
+          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.aurora.store/" },
+          "fdroid": "https://f-droid.org/packages/com.aurora.store/"
         }
       ]
     },
@@ -37,13 +38,13 @@
           "name": "Bitwarden",
           "kind": "app",
           "summary": "An open-source password manager that syncs your logins across devices.",
-          "source": { "type": "fdroid-repo", "url": "https://mobileapp.bitwarden.com/fdroid/repo" },
-          "website": "https://bitwarden.com",
           "howto": [
             "Bitwarden publishes its own F-Droid repository, so Obtainium needs a few extra settings.",
             "The button below fills them in for you: source https://mobileapp.bitwarden.com/fdroid/repo, Override Source set to F-Droid Third Party Repo, app ID com.x8bit.bitwarden.",
             "If your Obtainium version ignores the link, enter those three values by hand on the Add App screen."
           ],
+          "source": { "type": "fdroid-repo", "url": "https://mobileapp.bitwarden.com/fdroid/repo" },
+          "website": "https://bitwarden.com",
           "obtainium": {
             "id": "com.x8bit.bitwarden",
             "url": "https://mobileapp.bitwarden.com/fdroid/repo?appId=com.x8bit.bitwarden",
@@ -59,36 +60,167 @@
           "name": "Ente Auth",
           "kind": "app",
           "summary": "A free, open-source two-factor authenticator for all your devices.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/io.ente.auth/" }
+          "source": { "type": "github", "url": "https://github.com/ente-io/ente" },
+          "fdroid": "https://f-droid.org/packages/io.ente.auth/",
+          "obtainium": {
+            "id": "io.ente.auth.independent",
+            "url": "https://github.com/ente-io/ente",
+            "author": "ente-io",
+            "name": "Ente Auth",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "filterReleaseTitlesByRegEx": "^auth-v" }
+          }
         },
         {
           "id": "proton-vpn",
           "name": "Proton VPN",
           "kind": "app",
           "summary": "An open-source VPN with a free plan and an audited no-logs policy.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/ch.protonvpn.android/" }
+          "source": { "type": "github", "url": "https://github.com/ProtonVPN/android-app" },
+          "fdroid": "https://f-droid.org/packages/ch.protonvpn.android/",
+          "obtainium": {
+            "id": "ch.protonvpn.android",
+            "url": "https://github.com/ProtonVPN/android-app",
+            "author": "ProtonVPN",
+            "name": "Proton VPN",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "vanilla-direct-release\\.apk$" }
+          }
         },
         {
           "id": "thunderbird",
           "name": "Thunderbird",
           "kind": "app",
           "summary": "A free, open-source email app for any standard IMAP provider.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/net.thunderbird.android/" }
+          "source": { "type": "github", "url": "https://github.com/thunderbird/thunderbird-android" },
+          "fdroid": "https://f-droid.org/packages/net.thunderbird.android/"
         },
         {
-          "id": "nextdns",
-          "name": "NextDNS",
-          "kind": "setting",
-          "summary": "Blocks ads and trackers across the whole phone through Private DNS.",
-          "note": "This is a setting, not an app. There is nothing to install.",
-          "source": { "type": "website", "url": "https://nextdns.io" }
+          "id": "rethink-dns",
+          "name": "Rethink DNS + Firewall",
+          "kind": "app",
+          "summary": "Blocks ads, trackers and any app you choose from reaching the internet, using encrypted DNS.",
+          "note": "Rethink works as a local VPN, so it can't run at the same time as another VPN app such as Proton VPN. If you need both, Rethink can send its traffic through a WireGuard config.",
+          "source": { "type": "github", "url": "https://github.com/celzero/rethink-app" },
+          "fdroid": "https://f-droid.org/packages/com.celzero.bravedns/",
+          "obtainium": {
+            "id": "com.celzero.bravedns",
+            "url": "https://github.com/celzero/rethink-app",
+            "author": "celzero",
+            "name": "Rethink DNS + Firewall",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^rethink-[0-9]+\\.apk$" }
+          }
         },
         {
           "id": "privacy-friendly-qr-scanner",
           "name": "Privacy Friendly QR Scanner",
           "kind": "app",
           "summary": "A QR scanner with minimal permissions that shows the domain of scanned links.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.secuso.privacyFriendlyCodeScanner/" }
+          "source": { "type": "github", "url": "https://github.com/SecUSo/privacy-friendly-qr-scanner" },
+          "fdroid": "https://f-droid.org/packages/com.secuso.privacyFriendlyCodeScanner/"
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photos",
+      "apps": [
+        {
+          "id": "refra",
+          "name": "ReFra",
+          "kind": "app",
+          "summary": "An open-source photo gallery built with Material 3 and Jetpack Compose.",
+          "note": "Want a gallery with no network access at all? ReFra also publishes an \"offline\" build, without the map and cloud features, on its GitHub releases page.",
+          "source": { "type": "github", "url": "https://github.com/IacobIonut01/ReFra" },
+          "fdroid": "https://f-droid.org/packages/com.dot.gallery/",
+          "obtainium": {
+            "id": "com.dot.gallery",
+            "url": "https://github.com/IacobIonut01/ReFra",
+            "author": "IacobIonut01",
+            "name": "ReFra",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^ReFra-[0-9.]+-[0-9]+-NoML-universal-release\\.apk$" }
+          }
+        },
+        {
+          "id": "aves-libre",
+          "name": "Aves Libre",
+          "kind": "app",
+          "summary": "A fast gallery and metadata explorer for photos and videos, with no Google code.",
+          "source": { "type": "github", "url": "https://github.com/deckerst/aves" },
+          "fdroid": "https://f-droid.org/packages/deckers.thibault.aves.libre/",
+          "obtainium": {
+            "id": "deckers.thibault.aves.libre",
+            "url": "https://github.com/deckerst/aves",
+            "author": "deckerst",
+            "name": "Aves Libre",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^app-libre-arm64-v8a-release\\.apk$" }
+          }
+        },
+        {
+          "id": "lightcraft",
+          "name": "LightCraft",
+          "kind": "app",
+          "summary": "A non-destructive photo and RAW editor: a private, open-source alternative to Lightroom.",
+          "note": "Beta. An independent Android port of the LightCraft desktop editor, built on the same open-source engine by a different team.",
+          "source": { "type": "github", "url": "https://github.com/bearcraft-studios/lightcraft-android" },
+          "fdroid": "https://f-droid.org/packages/io.github.artcraftandroid.lightcraft/",
+          "obtainium": {
+            "id": "io.github.artcraftandroid.lightcraft",
+            "url": "https://github.com/bearcraft-studios/lightcraft-android",
+            "author": "bearcraft-studios",
+            "name": "LightCraft",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^lightcraft-android-[^-]+(-[a-z]+[0-9]*)?\\.apk$" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "calendars-contacts",
+      "title": "Calendars and contacts",
+      "apps": [
+        {
+          "id": "fossify-calendar",
+          "name": "Fossify Calendar",
+          "kind": "app",
+          "summary": "A private, ad-free calendar for planning and reminders.",
+          "source": { "type": "github", "url": "https://github.com/FossifyOrg/Calendar" },
+          "fdroid": "https://f-droid.org/packages/org.fossify.calendar/"
+        },
+        {
+          "id": "tasks-org",
+          "name": "Tasks.org",
+          "kind": "app",
+          "summary": "Private, ad-free to-do lists with optional CalDAV, Google Tasks or EteSync sync.",
+          "source": { "type": "github", "url": "https://github.com/tasks/tasks" },
+          "fdroid": "https://f-droid.org/packages/org.tasks/",
+          "obtainium": {
+            "id": "org.tasks",
+            "url": "https://github.com/tasks/tasks",
+            "author": "tasks",
+            "name": "Tasks.org",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^tasks-fdroid-.*\\.apk$" }
+          }
+        },
+        {
+          "id": "davx5",
+          "name": "DAVx⁵",
+          "kind": "app",
+          "summary": "Syncs calendars, tasks and contacts from CalDAV and CardDAV servers.",
+          "source": { "type": "github", "url": "https://github.com/bitfireAT/davx5-ose" },
+          "fdroid": "https://f-droid.org/packages/at.bitfire.davdroid/"
+        },
+        {
+          "id": "icsx5",
+          "name": "ICSx⁵",
+          "kind": "app",
+          "summary": "Subscribes to Webcal (.ics) calendars such as fixtures or holidays.",
+          "source": { "type": "github", "url": "https://github.com/bitfireAT/icsx5" },
+          "fdroid": "https://f-droid.org/packages/at.bitfire.icsdroid/"
         }
       ]
     },
@@ -101,83 +233,55 @@
           "name": "Nextcloud",
           "kind": "app",
           "summary": "Syncs files with your own server and can auto-upload camera photos.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.nextcloud.client/" }
+          "source": { "type": "github", "url": "https://github.com/nextcloud/android" },
+          "fdroid": "https://f-droid.org/packages/com.nextcloud.client/",
+          "obtainium": {
+            "id": "com.nextcloud.client",
+            "url": "https://github.com/nextcloud/android",
+            "author": "nextcloud",
+            "name": "Nextcloud",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^nextcloud-files-generic-.*\\.apk$" }
+          }
         },
         {
           "id": "nextcloud-memories",
           "name": "Nextcloud Memories",
           "kind": "app",
           "summary": "Android client for the Memories photo manager on your Nextcloud server.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/gallery.memories/" }
-        },
-        {
-          "id": "davx5",
-          "name": "DAVx⁵",
-          "kind": "app",
-          "summary": "Syncs calendars, tasks and contacts from CalDAV and CardDAV servers.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/at.bitfire.davdroid/" }
-        },
-        {
-          "id": "icsx5",
-          "name": "ICSx⁵",
-          "kind": "app",
-          "summary": "Subscribes to Webcal (.ics) calendars such as fixtures or holidays.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/at.bitfire.icsdroid/" }
+          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/gallery.memories/" },
+          "fdroid": "https://f-droid.org/packages/gallery.memories/"
         },
         {
           "id": "jellyfin",
           "name": "Jellyfin",
           "kind": "app",
           "summary": "The mobile client for the Jellyfin media server.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.jellyfin.mobile/" }
+          "source": { "type": "github", "url": "https://github.com/jellyfin/jellyfin-android" },
+          "fdroid": "https://f-droid.org/packages/org.jellyfin.mobile/",
+          "obtainium": {
+            "id": "org.jellyfin.mobile",
+            "url": "https://github.com/jellyfin/jellyfin-android",
+            "author": "jellyfin",
+            "name": "Jellyfin",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "-libre-release\\.apk$" }
+          }
         },
         {
           "id": "navic",
           "name": "Navic",
           "kind": "app",
           "summary": "An open-source music player for the Navidrome server.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/paige.navic/" }
-        }
-      ]
-    },
-    {
-      "id": "productivity",
-      "title": "Productivity",
-      "apps": [
-        {
-          "id": "fossify-calendar",
-          "name": "Fossify Calendar",
-          "kind": "app",
-          "summary": "A private, ad-free calendar for planning and reminders.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.fossify.calendar/" }
-        },
-        {
-          "id": "tasks-org",
-          "name": "Tasks.org",
-          "kind": "app",
-          "summary": "Private, ad-free to-do lists with optional CalDAV, Google Tasks or EteSync sync.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.tasks/" }
-        },
-        {
-          "id": "fossify-voice-recorder",
-          "name": "Fossify Voice Recorder",
-          "kind": "app",
-          "summary": "An open-source, ad-free audio recorder.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.fossify.voicerecorder/" }
-        },
-        {
-          "id": "translateyou",
-          "name": "TranslateYou",
-          "kind": "app",
-          "summary": "A privacy-focused translator with a Material You design.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.bnyro.translate/" }
-        },
-        {
-          "id": "duckassist",
-          "name": "duckAssist",
-          "kind": "app",
-          "summary": "A lightweight Duck.ai wrapper that can act as your default assistant.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.duckassist.app/" }
+          "source": { "type": "github", "url": "https://github.com/paigely/Navic" },
+          "obtainium": {
+            "id": "paige.navic",
+            "url": "https://github.com/paigely/Navic",
+            "author": "paigely",
+            "name": "Navic",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^Navic\\.fdroid\\.apk$" }
+          }
         }
       ]
     },
@@ -190,21 +294,31 @@
           "name": "Organic Maps",
           "kind": "app",
           "summary": "Offline maps with GPS navigation.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/app.organicmaps/" }
+          "source": { "type": "github", "url": "https://github.com/organicmaps/organicmaps" },
+          "fdroid": "https://f-droid.org/packages/app.organicmaps/"
         },
         {
           "id": "vela-maps",
           "name": "Vela Maps",
           "kind": "app",
           "summary": "A degoogled maps and navigation app for GrapheneOS that needs no account.",
-          "source": { "type": "github", "url": "https://github.com/PimpinPumpkin/Vela" }
+          "source": { "type": "github", "url": "https://github.com/PimpinPumpkin/Vela" },
+          "obtainium": {
+            "id": "app.vela",
+            "url": "https://github.com/PimpinPumpkin/Vela",
+            "author": "PimpinPumpkin",
+            "name": "Vela Maps",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^vela-maps-all\\.apk$" }
+          }
         },
         {
           "id": "geoshare",
           "name": "GeoShare",
           "kind": "app",
           "summary": "Converts shared Google Maps links so they open in your preferred map app.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/page.ooooo.geoshare/" }
+          "source": { "type": "github", "url": "https://github.com/jakubvalenta/geoshare" },
+          "fdroid": "https://f-droid.org/packages/page.ooooo.geoshare/"
         }
       ]
     },
@@ -217,35 +331,72 @@
           "name": "LocalSend",
           "kind": "app",
           "summary": "Sends files to nearby devices over Wi-Fi, without the cloud.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.localsend.localsend_app/" }
+          "source": { "type": "github", "url": "https://github.com/localsend/localsend" },
+          "fdroid": "https://f-droid.org/packages/org.localsend.localsend_app/",
+          "obtainium": {
+            "id": "org.localsend.localsend_app",
+            "url": "https://github.com/localsend/localsend",
+            "author": "localsend",
+            "name": "LocalSend",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "-android-arm64v8\\.apk$" }
+          }
         },
         {
           "id": "audile",
           "name": "Audile",
           "kind": "app",
           "summary": "An open-source song recognizer that uses online services.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/com.mrsep.musicrecognizer/" }
+          "source": { "type": "github", "url": "https://github.com/aleksey-saenko/MusicRecognizer" },
+          "fdroid": "https://f-droid.org/packages/com.mrsep.musicrecognizer/"
         },
         {
           "id": "breezy-weather",
           "name": "Breezy Weather",
           "kind": "app",
           "summary": "A feature-rich weather app with multiple data sources.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/org.breezyweather/" }
+          "source": { "type": "github", "url": "https://github.com/breezy-weather/breezy-weather" },
+          "fdroid": "https://f-droid.org/packages/org.breezyweather/",
+          "obtainium": {
+            "id": "org.breezyweather",
+            "url": "https://github.com/breezy-weather/breezy-weather",
+            "author": "breezy-weather",
+            "name": "Breezy Weather",
+            "preferredApkIndex": 0,
+            "additionalSettings": { "apkFilterRegEx": "^breezy-weather-v[0-9.]+_standard\\.apk$" }
+          }
         },
         {
           "id": "chatlaunch",
           "name": "ChatLaunch for WhatsApp",
           "kind": "app",
           "summary": "Starts a WhatsApp chat with a number without saving the contact.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/dev.theolm.wwc/" }
+          "source": { "type": "github", "url": "https://github.com/theolm/WhatsAppNoContact" },
+          "fdroid": "https://f-droid.org/packages/dev.theolm.wwc/"
         },
         {
-          "id": "refra",
-          "name": "ReFra",
+          "id": "fossify-voice-recorder",
+          "name": "Fossify Voice Recorder",
           "kind": "app",
-          "summary": "An open-source photo gallery built with Material 3 and Jetpack Compose.",
-          "source": { "type": "github", "url": "https://github.com/IacobIonut01/ReFra" }
+          "summary": "An open-source, ad-free audio recorder.",
+          "source": { "type": "github", "url": "https://github.com/FossifyOrg/Voice-Recorder" },
+          "fdroid": "https://f-droid.org/packages/org.fossify.voicerecorder/"
+        },
+        {
+          "id": "translateyou",
+          "name": "TranslateYou",
+          "kind": "app",
+          "summary": "A privacy-focused translator with a Material You design.",
+          "source": { "type": "github", "url": "https://github.com/you-apps/TranslateYou" },
+          "fdroid": "https://f-droid.org/packages/com.bnyro.translate/"
+        },
+        {
+          "id": "duckassist",
+          "name": "duckAssist",
+          "kind": "app",
+          "summary": "A lightweight Duck.ai wrapper that can act as your default assistant.",
+          "source": { "type": "github", "url": "https://github.com/diekaiju/duckAssist" },
+          "fdroid": "https://f-droid.org/packages/org.duckassist.app/"
         }
       ]
     },
@@ -258,7 +409,8 @@
           "name": "Olauncher",
           "kind": "app",
           "summary": "A minimal, text-based launcher that reduces distractions.",
-          "source": { "type": "fdroid", "url": "https://f-droid.org/packages/app.olauncher/" }
+          "source": { "type": "github", "url": "https://github.com/tanujnotes/Olauncher" },
+          "fdroid": "https://f-droid.org/packages/app.olauncher/"
         },
         {
           "id": "futo-keyboard",

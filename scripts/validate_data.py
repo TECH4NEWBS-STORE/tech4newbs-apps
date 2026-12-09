@@ -15,6 +15,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 DATA = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "assets" / "apps.json"
+ICONS = DATA.parent / "www" / "icons"
+FDROID_PAGE = re.compile(r"^https://f-droid\.org/packages/[A-Za-z0-9_.]+/$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SOURCE_TYPES = {"fdroid", "github", "fdroid-repo", "website"}
 KINDS = {"app", "setting"}
@@ -98,6 +100,12 @@ def main(argv):
                 if u.netloc != "github.com" or len([p for p in u.path.split("/") if p]) != 2:
                     err(f"{where}: github source should look like https://github.com/<owner>/<repo>")
 
+            fdroid = app.get("fdroid")
+            if fdroid is not None and not FDROID_PAGE.match(str(fdroid)):
+                err(f"{where}: fdroid should look like https://f-droid.org/packages/<package.id>/")
+            if aid and not (ICONS / f"{aid}.png").is_file():
+                warnings.append(f"{where}: no icon at www/icons/{aid}.png (its first letter shows instead)")
+
             if app.get("website") and not str(app["website"]).startswith("https://"):
                 err(f"{where}: website must be https")
             howto = app.get("howto", [])
@@ -111,6 +119,8 @@ def main(argv):
                         err(f"{where}: obtainium config is missing '{key}'")
                 if not isinstance(cfg.get("additionalSettings"), dict):
                     err(f"{where}: obtainium.additionalSettings must be an object (the app turns it into a string)")
+                if stype == "github" and cfg.get("url") != surl:
+                    err(f"{where}: obtainium.url should be the same GitHub address as source.url")
                 if stype == "fdroid-repo" and cfg.get("overrideSource") != "FDroidRepo":
                     err(f"{where}: fdroid-repo apps need overrideSource 'FDroidRepo'")
                 if cfg.get("id") and cfg.get("additionalSettings", {}).get("appIdOrName") not in (None, cfg["id"]):

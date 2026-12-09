@@ -47,16 +47,19 @@ A normal app needs only this:
   "name": "Olauncher",
   "kind": "app",
   "summary": "A minimal, text-based launcher that reduces distractions.",
-  "source": { "type": "fdroid", "url": "https://f-droid.org/packages/app.olauncher/" }
+  "source": { "type": "github", "url": "https://github.com/tanujnotes/Olauncher" },
+  "fdroid": "https://f-droid.org/packages/app.olauncher/"
 }
 ```
 
-The Obtainium link is built from the source address: `obtainium://add/<source url>`, which opens Obtainium's Add App page with the address filled in. `source.type` is `fdroid`, `github`, `fdroid-repo` or `website`.
+- **`source`** is where Obtainium gets the app. Prefer the developer's own GitHub releases; use the F-Droid page only when the developer doesn't publish APKs. The Obtainium link is `obtainium://add/<source url>`, which opens Obtainium's Add App page with the address filled in. `source.type` is `fdroid`, `github`, `fdroid-repo` or `website`.
+- **`fdroid`** (optional) is the app's page on f-droid.org. It adds an **Install from F-Droid** button that opens the app in the F-Droid app, or on f-droid.org if F-Droid isn't installed.
+- **The icon** is `app/src/main/assets/www/icons/<id>.png`, 144×144. Without one, the app's first letter shows.
 
-Two special cases:
+Special cases:
 
-- **Apps that need settings in Obtainium** (Bitwarden publishes its own F-Droid repository) add an `obtainium` object holding the app configuration. The app turns it into an `obtainium://app/<encoded JSON>` link. See the Bitwarden entry.
-- **Settings that aren't apps** (NextDNS) use `"kind": "setting"` and source type `website`. They get no Obtainium button.
+- **Apps that need settings in Obtainium** add an `obtainium` object holding the app configuration, and the app turns it into an `obtainium://app/<encoded JSON>` link. Use it when a release has several APKs (`"additionalSettings": { "apkFilterRegEx": "-libre-release\\.apk$" }`, see Jellyfin), when one repository releases several apps (`filterReleaseTitlesByRegEx`, see Ente Auth), or for a developer's own F-Droid repository (see Bitwarden). `id` must be the package name inside the APK.
+- **Settings that aren't apps** use `"kind": "setting"` and source type `website`. They get no Obtainium button.
 
 You can preview the interface in a desktop browser, no phone needed:
 
@@ -139,5 +142,7 @@ Version numbers come from the tag: `v1.2.3` becomes version name `1.2.3` and ver
 ## Licenses
 
 - This app: GPL-3.0-or-later, see [`LICENSE`](LICENSE).
+- App icon: the TECH4NEWBS logo, © TECH4NEWBS, all rights reserved. It is not covered by the GPL; if you publish your own build, use your own icon.
+- The icons in [`www/icons`](app/src/main/assets/www/icons) belong to their apps' authors and are used only to identify those apps. Most come from F-Droid's repository metadata, the rest from each project's own repository.
 - Chunk Five heading font by Meredith Mandel: SIL Open Font License 1.1, see [`ChunkFive-license.md`](app/src/main/assets/www/fonts/ChunkFive-license.md). It is bundled unmodified.
 - Obtainium and every app on the list belong to their authors and are not part of this repository.

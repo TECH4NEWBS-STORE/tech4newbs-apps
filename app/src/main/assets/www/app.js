@@ -92,6 +92,10 @@
   function openSource(app) { if (bridge) bridge.openSource(app.id); else toast('Preview: would open the source page'); }
   function openWebsite(app) { if (bridge) bridge.openWebsite(app.id); else toast('Preview: would open the website'); }
   function openFixed(key) { if (bridge) bridge.openFixed(key); else toast('Preview: would open ' + key); }
+  function openFdroid(app) {
+    if (!bridge) { toast('Preview: would open F-Droid'); return; }
+    if (!bridge.openFdroid(app.id)) toast('F-Droid isn’t installed, so its website opened instead');
+  }
   function obtainiumInstalled() { return bridge ? bridge.obtainiumInstalled() : false; }
 
   // ---------- data ----------
@@ -124,8 +128,14 @@
     return !q || app.name.toLowerCase().indexOf(q) !== -1 || app.summary.toLowerCase().indexOf(q) !== -1;
   }
 
+  // Each app's icon is bundled as www/icons/<id>.png. If one is missing, its first letter shows.
   function avatar(app, rank) {
-    var a = h('div', { class: 'avatar', 'aria-hidden': 'true' }, app.name.charAt(0).toUpperCase());
+    var a = h('div', { class: 'avatar', 'aria-hidden': 'true' },
+      h('span', { class: 'letter', text: app.name.charAt(0).toUpperCase() }));
+    var img = h('img', { src: 'icons/' + app.id + '.png', alt: '', decoding: 'async' });
+    img.addEventListener('load', function () { a.classList.add('has-icon'); });
+    img.addEventListener('error', function () { if (img.parentNode) img.parentNode.removeChild(img); });
+    a.appendChild(img);
     if (rank) a.appendChild(h('span', { class: 'rank' + (rank === 1 ? ' first' : ''), text: String(rank) }));
     return a;
   }
@@ -249,6 +259,10 @@
       nodes.push(copyRow('Source', app.source.url, function () { copyLink(app, 'source', 'source address'); }));
       nodes.push(h('button', { class: 'btn primary block-btn', onclick: function () { openObtainium(app); } },
         icon('download'), 'Open in Obtainium'));
+      if (app.fdroid) {
+        nodes.push(h('button', { class: 'btn block-btn', onclick: function () { openFdroid(app); } },
+          icon('download'), 'Install from F-Droid'));
+      }
       nodes.push(h('div', { class: 'row', 'aria-label': 'More' },
         h('button', { class: 'btn', onclick: function () { copyLink(app, 'obtainium', 'Obtainium link'); } }, icon('copy'), 'Copy link'),
         h('button', { class: 'btn', onclick: function () { openSource(app); } }, icon('external'), 'Source page')));
@@ -312,7 +326,8 @@
     ]));
 
     box.appendChild(step(++n, 'Use one source per app', [
-      'F-Droid builds and the developer’s own builds are signed with different keys, so they can’t update each other. If you already have an app from another source, uninstall it first.'
+      'The red arrow gets each app straight from its developer, through Obtainium. If you prefer F-Droid, open the app’s card and tap Install from F-Droid instead.',
+      'F-Droid builds and the developer’s own builds are usually signed with different keys, so they can’t update each other. Pick one source per app. If you already have an app from another source, uninstall it first.'
     ]));
 
     box.appendChild(step(++n, 'If a link doesn’t open', [
