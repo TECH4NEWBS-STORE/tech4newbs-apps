@@ -448,6 +448,10 @@ public final class MainActivity extends Activity {
     }
 
     private void launch(final Intent intent) {
+        // Open the other app (Obtainium, F-Droid, the browser) as itself, in its own task,
+        // not stacked inside this one. Obtainium in particular can't install properly when
+        // it runs inside another app's task.
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
