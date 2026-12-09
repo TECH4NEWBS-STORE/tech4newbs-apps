@@ -27,8 +27,11 @@ jobs:
 
       - name: Install Android SDK pieces
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          # sdkmanager is installed on GitHub's Ubuntu runners but isn't on PATH.
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKM" || { echo "sdkmanager not found under ANDROID_HOME=$ANDROID_HOME"; exit 1; }
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build a debug APK
         run: ./gradlew --no-daemon assembleDebug
