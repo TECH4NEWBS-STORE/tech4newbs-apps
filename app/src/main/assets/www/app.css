@@ -41,7 +41,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .top { position: sticky; top: 0; z-index: 5; background: rgba(7, 10, 31, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 18px 0 10px; border-bottom: 1px solid transparent; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 28px/1 var(--display); letter-spacing: 0.02em; }
 .brand-logo { width: 40px; height: 40px; flex: none; }
-.brand .four { color: var(--gold); }
+.brand .four { color: #e9237a; } /* the pink of the "4" in the badge */
 .brand .newbs { color: var(--accent); }
 .tagline { margin: 6px 0 14px; color: var(--muted); font-size: 14px; }
 .search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
