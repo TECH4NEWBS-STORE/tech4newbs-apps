@@ -18,7 +18,7 @@ DATA = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "assets
 ICONS = DATA.parent / "www" / "icons"
 FDROID_PAGE = re.compile(r"^https://f-droid\.org/packages/[A-Za-z0-9_.]+/$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-SOURCE_TYPES = {"fdroid", "github", "fdroid-repo", "website"}
+SOURCE_TYPES = {"fdroid", "github", "fdroid-repo", "apkmirror", "website"}
 KINDS = {"app", "setting"}
 PLACEHOLDER = "YOUR-GITHUB-USERNAME"
 
@@ -129,6 +129,12 @@ def main(argv):
             if stype == "fdroid":
                 if u.netloc != "f-droid.org" or not re.fullmatch(r"/packages/[A-Za-z0-9_.]+/", u.path):
                     err(f"{where}: fdroid source should look like https://f-droid.org/packages/<package.id>/")
+            if stype == "apkmirror":
+                # Obtainium tracks APKMirror but can't download from it (APKMirror forbids it).
+                if u.netloc != "www.apkmirror.com" or not re.fullmatch(r"/apk/[a-z0-9-]+/[a-z0-9-]+/", u.path):
+                    err(f"{where}: apkmirror source should look like https://www.apkmirror.com/apk/<developer>/<app>/")
+                if not (app.get("obtainium") or {}).get("additionalSettings", {}).get("trackOnly"):
+                    err(f"{where}: apkmirror apps need an obtainium config with trackOnly true")
             if stype == "github":
                 if u.netloc != "github.com" or len([p for p in u.path.split("/") if p]) != 2:
                     err(f"{where}: github source should look like https://github.com/<owner>/<repo>")
