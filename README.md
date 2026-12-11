@@ -2,7 +2,7 @@
 
 A short, ranked list of the apps I use on GrapheneOS, with a one-tap **Open in Obtainium** button on each.
 
-It is a list, not a store. It does not host, download or install anything. Obtainium does the installing and updating, straight from each app's developer or from F-Droid. The one exception is IPVanish, which isn't published there: Obtainium tracks its APKMirror page, and you download each update from APKMirror yourself.
+It is a list, not a store. It does not host, download or install anything. Obtainium does the installing and updating, straight from each app's developer or from F-Droid.
 
 ![Screenshots](docs/preview.png)
 
@@ -28,7 +28,7 @@ Every release is signed with one key. Its SHA-256 fingerprint is printed in the 
 | The app has no internet permission, so it can't send anything anywhere. | `aapt2 dump permissions tech4newbs-apps.apk` prints only the package name. Android's app settings show no permissions. CI fails a release if any permission appears. |
 | There is no hidden code. | The Android side is one file, [`MainActivity.java`](app/src/main/java/com/tech4newbs/apps/MainActivity.java). The UI is three files in [`app/src/main/assets/www`](app/src/main/assets/www). The list is one file, [`apps.json`](app/src/main/assets/apps.json). There are no libraries: [`app/build.gradle.kts`](app/build.gradle.kts) has no dependencies. |
 | The page can't make the app open arbitrary links. | The page only passes an app id from `apps.json` or a fixed key. The Java side looks up the link itself, from its own code or from `apps.json` (`meta.links`). Read the `Bridge` class. |
-| Affiliate links are labelled. | The Discounts tab, the Proton VPN, Proton Mail and IPVanish deals and the Contabo box use affiliate links, and the app says so wherever they appear. They're listed in `meta.links` in `apps.json`. |
+| Affiliate links are labelled. | The Discounts tab, the Proton VPN and Proton Mail deals and the Contabo box use affiliate links, and the app says so wherever they appear. They're listed in `meta.links` in `apps.json`. |
 | Nothing is obfuscated. | Minification is off, so the APK's code matches the source. |
 | The page loads only its own files. | A strict Content-Security-Policy is set both in [`index.html`](app/src/main/assets/www/index.html) and on every response in `MainActivity`. |
 
@@ -55,7 +55,7 @@ A normal app needs only this:
 ```
 
 - **`package`** is the Android package name inside the APK the source delivers (it can differ between the developer's build and F-Droid's). Obtainium needs it for **Add all to Obtainium**, which imports every app, or one section, in a single `obtainium://apps/` link.
-- **`source`** is where Obtainium gets the app. Prefer the developer's own GitHub releases; use the F-Droid page only when the developer doesn't publish APKs. The Obtainium link is `obtainium://add/<source url>`, which opens Obtainium's Add App page with the address filled in. `source.type` is `fdroid`, `github`, `fdroid-repo`, `apkmirror` or `website`. Use `apkmirror` only for an app that has no other source: Obtainium can only track APKMirror (APKMirror forbids downloading by apps), so the entry needs an `obtainium` config with `"trackOnly": true` (see IPVanish).
+- **`source`** is where Obtainium gets the app. Prefer the developer's own GitHub releases; use the F-Droid page only when the developer doesn't publish APKs. The Obtainium link is `obtainium://add/<source url>`, which opens Obtainium's Add App page with the address filled in. `source.type` is `fdroid`, `github`, `fdroid-repo` or `website`.
 - **`fdroid`** (optional) is the app's page on f-droid.org. It adds an **Install from F-Droid** button that opens the app in the F-Droid app, or on f-droid.org if F-Droid isn't installed.
 - **`download`** (optional) is an always-latest direct APK link, such as `https://github.com/<owner>/<repo>/releases/latest/download/<fixed-file-name>.apk`. The arrow then downloads the APK instead of opening Obtainium. Use it only when the file name never changes between releases.
 - **`offer`** (optional) adds a deal box to the app's card: `{ "link": "<key in meta.links>", "title": "…", "text": "…", "button": "…", "affiliate": true }`. A category can have `promos`, a list of the same boxes, shown above its apps.

@@ -18,15 +18,6 @@
   },
   "deals": [
     {
-      "id": "ipvanish",
-      "name": "IPVanish",
-      "type": "VPN",
-      "link": "ipvanish",
-      "icon": "deal-ipvanish",
-      "pitch": "A fast VPN with WireGuard support and unlimited devices on one plan, so every phone and computer in the house is covered.",
-      "button": "Get IPVanish"
-    },
-    {
       "id": "proton-mail",
       "name": "Proton Mail",
       "type": "Email",
@@ -52,6 +43,15 @@
       "icon": "proton-vpn",
       "pitch": "A Swiss VPN with an audited no-logs policy and open-source apps. A solid first VPN for a GrapheneOS phone.",
       "button": "Get Proton VPN"
+    },
+    {
+      "id": "ipvanish",
+      "name": "IPVanish",
+      "type": "VPN",
+      "link": "ipvanish",
+      "icon": "deal-ipvanish",
+      "pitch": "A fast VPN with WireGuard support and unlimited devices on one plan, so every phone and computer in the house is covered.",
+      "button": "Get IPVanish"
     },
     {
       "id": "contabo",
@@ -190,35 +190,6 @@
             "name": "Proton VPN",
             "preferredApkIndex": 0,
             "additionalSettings": { "apkFilterRegEx": "vanilla-direct-release\\.apk$" }
-          }
-        },
-        {
-          "id": "ipvanish",
-          "name": "IPVanish",
-          "kind": "app",
-          "package": "com.ixolit.ipvanish",
-          "summary": "A paid VPN with WireGuard and unlimited devices on one plan. The app is closed source.",
-          "howto": [
-            "IPVanish isn't on F-Droid or GitHub, so this uses the APKMirror copy of the official app.",
-            "APKMirror doesn't allow apps to download from it, so Obtainium only tracks IPVanish: it tells you when a new version is out, and you tap through to APKMirror to download it.",
-            "On APKMirror, pick the newest phone build (ending in -gm), not an Android TV build (-gtv)."
-          ],
-          "source": { "type": "apkmirror", "url": "https://www.apkmirror.com/apk/ipvanish-inc/ipvanish-vpn-the-fastest-vpn/" },
-          "website": "https://www.ipvanish.com",
-          "offer": {
-            "link": "ipvanish",
-            "title": "IPVanish deal",
-            "text": "Get IPVanish at a discount through my link, and support the channel at the same time.",
-            "button": "Get the IPVanish deal",
-            "affiliate": true
-          },
-          "obtainium": {
-            "id": "com.ixolit.ipvanish",
-            "url": "https://www.apkmirror.com/apk/ipvanish-inc/ipvanish-vpn-the-fastest-vpn/",
-            "author": "IPVanish",
-            "name": "IPVanish",
-            "overrideSource": "APKMirror",
-            "additionalSettings": { "trackOnly": true }
           }
         },
         {
